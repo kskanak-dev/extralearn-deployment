@@ -3,7 +3,15 @@ import os
 import requests
 import streamlit as st
 
-BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:7860/predict")
+def get_backend_url():
+    try:
+        if "BACKEND_URL" in st.secrets:
+            return st.secrets["BACKEND_URL"]
+    except Exception:
+        pass
+    return os.getenv("BACKEND_URL", "http://localhost:7860/predict")
+
+BACKEND_URL = get_backend_url()
 
 st.set_page_config(page_title="ExtraaLearn Lead Conversion", page_icon="🎓")
 st.title("ExtraaLearn: Lead Conversion Predictor")
