@@ -10,4 +10,4 @@ COPY preprocessing.py app.py best_model.joblib ./
 ENV MODEL_PATH=/app/best_model.joblib
 EXPOSE 7860
 
-CMD ["gunicorn", "--bind", "0.0.0.0:7860", "--workers", "2", "app:app"]
+CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-7860} --workers 2 app:app"]
